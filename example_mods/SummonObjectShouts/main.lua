@@ -143,12 +143,21 @@ local function RegisterShouts()
             end
         end
     )
+	
+	-- 4. Summon one gold coin
+    Player.RegisterCustomShout(
+		"Summon Coin",
+		"Summons a gold coin at your crosshair.",
+		function()
+			Player.PlaceObjectAtCrosshair(0x0000000F)
+		end
+	)
 end
 
 RegisterForEvent("SaveLoaded", function()
-    --RegisterShouts()
+    RegisterShouts()
 end)
 
 RegisterForEvent("DataLoaded", function()
-    RegisterShouts()
+    --RegisterShouts()
 end)

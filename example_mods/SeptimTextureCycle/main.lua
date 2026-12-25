@@ -1,8 +1,4 @@
-local textureDirectory =
-    "C:\\Users\\milin\\AppData\\Local\\ModOrganizer\\Skyrim Special Edition MODS\\mods\\Creation Kit MOD\\SKSE\\Plugins\\Mods\\SeptimTextureReplacement\\Textures"
-	
-textureDirectory =
-    "SKSE\\Textures"
+local textureDirectory = "Textures"
 
 local texturePaths = {
     textureDirectory .. "\\coin01_red.dds",

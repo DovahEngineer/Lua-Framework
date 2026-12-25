@@ -30,7 +30,7 @@ namespace logger
                 return false;
             }
 
-            *path /= "Summon-Shouts.log";
+            *path /= "Lua-Framework.log";
 
             auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(
                 path->string(),
@@ -38,7 +38,7 @@ namespace logger
             );
 
             g_logger = std::make_shared<spdlog::logger>(
-                "Summon-Shouts",
+                "Lua-Framework",
                 std::move(sink)
             );
 
@@ -47,7 +47,7 @@ namespace logger
             g_logger->flush_on(spdlog::level::info);
 
             g_logger->info("================================");
-            g_logger->info("Summon-Shouts logging initialized.");
+            g_logger->info("Lua-Framework logging initialized.");
             g_logger->info("================================");
 
             return true;
