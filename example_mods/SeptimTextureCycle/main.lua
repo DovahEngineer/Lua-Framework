@@ -18,6 +18,10 @@ RegisterForEvent("SaveLoaded", function()
     Septim.SetSeptimTextures(texturePaths)
 end)
 
+RegisterForEvent("NewGame", function()
+    Septim.SetSeptimTextures(texturePaths)
+end)
+
 RegisterForEvent("DataLoaded", function()
     print("SeptimTextureCycle", "Data Loaded")
 end)

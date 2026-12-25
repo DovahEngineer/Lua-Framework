@@ -39,7 +39,7 @@ local WEAPONS = {
     { id = 0x000139B6, name = "Daedric Dagger" },
     { id = 0x000139B7, name = "Daedric Greatsword" },
     { id = 0x000139B8, name = "Daedric Mace" },
-    { id = 0x000139BA, name = "Daedric War Axe" },
+    { id = 0x000139B3, name = "Daedric War Axe" },
     { id = 0x000139B5, name = "Daedric Bow" },
     { id = 0x000139AD, name = "Ebony Bow" },
     { id = 0x0004E4EE, name = "Dawnbreaker" },
@@ -47,7 +47,7 @@ local WEAPONS = {
     { id = 0x000240D2, name = "Mehrunes' Razor" },
     { id = 0x000233E3, name = "Mace of Molag Bal" },
     { id = 0x0002AC6F, name = "Wabbajack" },
-    { id = 0x0001C4E6, name = "Wuuthrad" },
+    { id = 0x000956B5, name = "Wuuthrad" },
     { id = 0x0004A38F, name = "Ebony Blade" }
 }
 
@@ -155,6 +155,10 @@ local function RegisterShouts()
 end
 
 RegisterForEvent("SaveLoaded", function()
+    RegisterShouts()
+end)
+
+RegisterForEvent("NewGame", function()
     RegisterShouts()
 end)
 
