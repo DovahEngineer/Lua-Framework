@@ -88,6 +88,7 @@ namespace Player
                 effect->data.delivery = RE::MagicSystem::Delivery::kSelf;
 
                 constexpr const char* labels[] = { "S", "I", "N" };
+                std::istringstream nameParts(name);
                 for (std::size_t i = 0; i < spells.size(); ++i) {
                     const auto& src = source->variations[i];
                     auto& dst = shout->variations[i];
@@ -100,7 +101,14 @@ namespace Player
                     spells[i] = dst.spell->GetFormID();
                     //dst.word->SetFullName(src.word->GetName());
                     dst.word->SetFullName(labels[i]);
-                    dst.word->translation = src.word->translation;
+                    // The menu shows these under the dragon words, so split the shout's name
+                    std::string part;
+                    if (i + 1 < spells.size()) {
+                        nameParts >> part;
+                    } else {
+                        std::getline(nameParts >> std::ws, part);
+                    }
+                    dst.word->translation = part.c_str();
                     dst.recoveryTime = 2.0f;
                     dst.spell->SetFullName(labels[i]);
                     dst.spell->descriptionText.id = 0;
