@@ -98,7 +98,8 @@ namespace Player
                     }
                     words[i] = dst.word->GetFormID();
                     spells[i] = dst.spell->GetFormID();
-                    dst.word->SetFullName(src.word->GetName());
+                    //dst.word->SetFullName(src.word->GetName());
+                    dst.word->SetFullName(labels[i]);
                     dst.word->translation = src.word->translation;
                     dst.recoveryTime = 2.0f;
                     dst.spell->SetFullName(labels[i]);
